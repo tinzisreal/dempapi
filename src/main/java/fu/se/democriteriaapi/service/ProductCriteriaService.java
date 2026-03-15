@@ -63,7 +63,7 @@ public class ProductCriteriaService {
         CriteriaQuery<Object[]> cq = cb.createQuery(Object[].class);
         Root<Product> product = cq.from(Product.class);
 
-        cq.multiselect(product.get("name"), product.get("price"));
+        cq.select(cb.array(product.get("name"), product.get("price")));
 
         return entityManager.createQuery(cq).getResultList();
     }
